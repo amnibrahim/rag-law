@@ -165,7 +165,7 @@ for i, m in enumerate(st.session_state.messages):
 
 EXAMPLES = [
     "Berapa lama hukuman penjara untuk kasus pencurian?",
-    "Apa hukuman bagi pelaku pencemaran nama baik?",
+    "Apa hukuman bagi pelaku judi online?",
     "Apa hukuman bagi pelaku penganiayaan?",
 ]
 
@@ -182,7 +182,7 @@ if not st.session_state.messages and "pending" not in st.session_state:
 limit_reached = st.session_state.get("asked", 0) >= MAX_QUESTIONS
 if limit_reached:
     st.info(f"Batas {MAX_QUESTIONS} pertanyaan untuk sesi ini sudah tercapai.")
-typed = st.chat_input("Tulis pertanyaan atau kronologi singkat", disabled=limit_reached)
+typed = st.chat_input("Tanyakan seputar putusan pengadilan...", disabled=limit_reached)
 question = st.session_state.pop("pending", None) or typed  # a clicked example, or what the user typed
 if question:
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages][-MAX_HISTORY:]
