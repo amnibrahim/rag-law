@@ -24,8 +24,30 @@ MAX_HISTORY = 12        # last 12 messages (6 turns) are sent to the model
 MAX_QUESTIONS = 10      # questions per browser session
 AVATARS = {"user": ":material/person:", "assistant": ":material/gavel:"}  # plain icons keep the theme black and white
 
+# ------------------------------------------------------- TAB ICON
+
 # st.set_page_config(page_title="RAG Law", page_icon="👩‍⚖️")
-st.set_page_config(page_title="RAG Law", page_icon=str(Path(__file__).parent / "assets" / "balance.png"))
+# st.set_page_config(page_title="RAG Law", page_icon=str(Path(__file__).parent / "assets" / "balance.png"))
+from PIL import Image, ImageDraw
+
+icon = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+draw = ImageDraw.Draw(icon)
+
+slate = "#64748B"
+blue = "#7098B8"
+
+# Balance structure
+draw.rectangle((8, 17, 55, 22), fill=slate)
+draw.rectangle((29, 23, 34, 48), fill=slate)
+draw.rectangle((18, 49, 45, 54), fill=slate)
+
+# Balance weights
+draw.rectangle((8, 28, 24, 38), fill=blue)
+draw.rectangle((39, 28, 55, 38), fill=blue)
+
+st.set_page_config(page_title="RAG Law", page_icon=icon)
+
+# -------------------------------------------------------
 
 
 @st.cache_resource
@@ -142,7 +164,7 @@ for i, m in enumerate(st.session_state.messages):
             render_documents(m["documents"], i)
 
 if not st.session_state.messages:
-    st.caption("Contoh: *\"Apa hukuman untuk pencurian sepeda motor?\"* atau ceritakan kronologi singkat suatu kasus.")
+    st.caption("Contoh: *\"Apa hukuman untuk pencurian sepeda motor?\"* atau *\"Berapa lama hukuman untuk pencemaran nama baik?\"*")
 
 # if question := st.chat_input("Tulis pertanyaan atau kronologi singkat"):
 limit_reached = st.session_state.get("asked", 0) >= MAX_QUESTIONS
