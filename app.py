@@ -49,21 +49,17 @@ st.set_page_config(page_title="RAG Law", page_icon=icon)
 
 # -------------------------------------------------------
 
-st.markdown(
-    """
-    <style>
-    [data-testid="stChatMessageAvatarAssistant"] {
-        background-color: #527896 !important;
-        border-color: #527896 !important;
-    }
-    [data-testid="stChatMessageAvatarAssistant"] * {
-        color: #FFFFFF !important;
-        fill: #FFFFFF !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown("""
+<style>
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) [data-testid="stChatMessageAvatarCustom"] {
+    background-color: #527896 !important;
+    border-color: #527896 !important;
+}
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) [data-testid="stChatMessageAvatarCustom"] * {
+    color: #FFFFFF !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 @st.cache_resource
 def get_qdrant():
