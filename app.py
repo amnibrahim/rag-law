@@ -153,7 +153,7 @@ with st.sidebar:
     if st.button("Hapus percakapan", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
-    st.caption(f"Pertanyaan tersisa: {MAX_QUESTIONS - asked}/{MAX_QUESTIONS}")
+    st.caption(f"Pertanyaan tersisa: {MAX_QUESTIONS - st.session_state.asked}/{MAX_QUESTIONS}")
     # st.caption("Catatan: RAG Law hanya memberikan putusan pidana, bukan perkara perdata.")
     # st.caption("Dataset: indo-law (Nuranti, Yulianti & Husin, 2022, *Computers* 11(6), 88). "
     #            "[github.com/ir-nlp-csui/indo-law](https://github.com/ir-nlp-csui/indo-law)")
