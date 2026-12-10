@@ -49,6 +49,15 @@ st.set_page_config(page_title="RAG Law", page_icon=icon)
 
 # -------------------------------------------------------
 
+st.markdown(
+    """
+    <style>
+    [data-testid="stChatMessageAvatarAssistant"] { background-color: #527896; }
+    [data-testid="stChatMessageAvatarAssistant"] * { color: #FFFFFF; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 @st.cache_resource
 def get_qdrant():
@@ -140,20 +149,68 @@ def render_documents(docs, msg_idx):
 # ---- sidebar ----
 with st.sidebar:
     st.header("RAG Law")
-    st.write("Membantu mencari putusan pidana Indonesia yang mirip dengan pertanyaan atau kronologi Anda.")
+    st.write("Cari dan eksplorasi putusan perkara pidana di Indonesia.")
     if st.button("Hapus percakapan", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
-    st.caption(f"Pertanyaan: {st.session_state.get('asked', 0)}/{MAX_QUESTIONS}")
+    st.caption(f"Pertanyaan tersisa: {MAX_QUESTIONS - asked}/{MAX_QUESTIONS}")
     # st.caption("Catatan: RAG Law hanya memberikan putusan pidana, bukan perkara perdata.")
     # st.caption("Dataset: indo-law (Nuranti, Yulianti & Husin, 2022, *Computers* 11(6), 88). "
     #            "[github.com/ir-nlp-csui/indo-law](https://github.com/ir-nlp-csui/indo-law)")
     st.divider()
+
+    # footer on left sidebar
     # st.caption("[Email](mailto:amn.ibrahim3@gmail.com) | [LinkedIn](https://www.linkedin.com/in/muhammad-ibra/) | [GitHub](https://github.com/amnibrahim/rag-law) | [Dataset](https://github.com/ir-nlp-csui/indo-law)")
-    st.caption("[Email](mailto:amn.ibrahim3@gmail.com) | [LinkedIn](https://www.linkedin.com/in/muhammad-ibra/) | [Dataset](https://github.com/ir-nlp-csui/indo-law)")
+    # st.caption("[Email](mailto:amn.ibrahim3@gmail.com) | [LinkedIn](https://www.linkedin.com/in/muhammad-ibra/) | [Dataset](https://github.com/ir-nlp-csui/indo-law)")
+    st.markdown("""
+    <style>
+    .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+    }
+    .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #64748B;
+        text-decoration: none;
+    }
+    .footer-links a:hover {
+        color: #7098B8;
+        text-decoration: none;
+    }
+    </style>
+
+    <div class="footer-links">
+        <a href="mailto:amn.ibrahim3@gmail.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 6 9 7 9-7"/>
+            </svg>
+            Email
+        </a>
+        <a href="https://www.linkedin.com/in/muhammad-ibra/" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M8 10v7M8 7v.5M12 17v-7M12 13a3 3 0 0 1 6 0v4"/>
+            </svg>
+            LinkedIn
+        </a>
+        <a href="https://github.com/ir-nlp-csui/indo-law" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+            Dataset
+        </a>
+    </div>
+    """, unsafe_allow_html=True)
+
     
 # ---- chat ----
-st.title("RAG Law")
+st.markdown('<h1 style="font-size:32px; padding:0">RAG Law</h1>', unsafe_allow_html=True)
 if "messages" not in st.session_state:
     st.session_state.messages = []  # [{"role", "content", "documents"}], one list per browser session
 
