@@ -169,20 +169,22 @@ EXAMPLES = [
     "Apa hukuman bagi pelaku penganiayaan?",
 ]
 
-def fill_example():
-    st.session_state.chat_input = st.session_state.example  # put the clicked text in the chat box
-    st.session_state.example = None                         # unselect the bubble
+def pick_example():
+    st.session_state.pending = st.session_state.example  # remember the clicked question
+    st.session_state.example = None                      # unselect the bubble
 
-if not st.session_state.messages:
+if not st.session_state.messages and "pending" not in st.session_state:
     st.caption("Tanyakan sesuatu atau coba pertanyaan berikut.")
     st.pills("Contoh", EXAMPLES, selection_mode="single", key="example",
-             on_change=fill_example, label_visibility="collapsed")
+             on_change=pick_example, label_visibility="collapsed")
 
 # if question := st.chat_input("Tulis pertanyaan atau kronologi singkat"):
 limit_reached = st.session_state.get("asked", 0) >= MAX_QUESTIONS
 if limit_reached:
     st.info(f"Batas {MAX_QUESTIONS} pertanyaan untuk sesi ini sudah tercapai.")
-if question := st.chat_input("Tanyakan seputar putusan pengadilan...", key="chat_input", disabled=limit_reached):
+typed = st.chat_input("Tulis pertanyaan atau kronologi singkat", disabled=limit_reached)
+question = st.session_state.pop("pending", None) or typed  # a clicked example, or what the user typed
+if question:
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages][-MAX_HISTORY:]
     with st.chat_message("user", avatar=AVATARS["user"]):
         st.markdown(question)
