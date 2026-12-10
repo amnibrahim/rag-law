@@ -52,8 +52,14 @@ st.set_page_config(page_title="RAG Law", page_icon=icon)
 st.markdown(
     """
     <style>
-    [data-testid="stChatMessageAvatarAssistant"] { background-color: #527896; }
-    [data-testid="stChatMessageAvatarAssistant"] * { color: #FFFFFF; }
+    [data-testid="stChatMessageAvatarAssistant"] {
+        background-color: #527896 !important;
+        border-color: #527896 !important;
+    }
+    [data-testid="stChatMessageAvatarAssistant"] * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
