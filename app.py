@@ -169,8 +169,10 @@ with st.sidebar:
     .footer-links {
         display: flex;
         align-items: center;
-        gap: 16px;
-        font-size: 13px;
+        justify-content: space-between;
+        width: 100%;
+        gap: 0;
+        font-size: 14px;
     }
     .footer-links a {
         display: inline-flex;
