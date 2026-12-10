@@ -163,14 +163,26 @@ for i, m in enumerate(st.session_state.messages):
         if m.get("documents"):
             render_documents(m["documents"], i)
 
+EXAMPLES = [
+    "Berapa lama hukuman penjara untuk kasus pencurian?",
+    "Apa hukuman bagi pelaku pencemaran nama baik?",
+    "Apa hukuman bagi pelaku penganiayaan?",
+]
+
+def fill_example():
+    st.session_state.chat_input = st.session_state.example  # put the clicked text in the chat box
+    st.session_state.example = None                         # unselect the bubble
+
 if not st.session_state.messages:
-    st.caption("Contoh: *\"Apa hukuman untuk pencurian sepeda motor?\"* atau *\"Berapa lama hukuman untuk pencemaran nama baik?\"*")
+    st.caption("Tanyakan sesuatu atau coba pertanyaan berikut.")
+    st.pills("Contoh", EXAMPLES, selection_mode="single", key="example",
+             on_change=fill_example, label_visibility="collapsed")
 
 # if question := st.chat_input("Tulis pertanyaan atau kronologi singkat"):
 limit_reached = st.session_state.get("asked", 0) >= MAX_QUESTIONS
 if limit_reached:
     st.info(f"Batas {MAX_QUESTIONS} pertanyaan untuk sesi ini sudah tercapai.")
-if question := st.chat_input("Tulis pertanyaan atau kronologi singkat", disabled=limit_reached):
+if question := st.chat_input("Tanyakan seputar putusan pengadilan...", key="chat_input", disabled=limit_reached):
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages][-MAX_HISTORY:]
     with st.chat_message("user", avatar=AVATARS["user"]):
         st.markdown(question)
